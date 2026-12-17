@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D’Chez — Tailoring for men and women</title>
+<meta name="claude:search" content="A tailor’s website for D’Chez with a moving hero, latest designs, a guide to taking your own measurements, style photo upload and simple registration. Peach and white with deep plum.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2440;--peach:#f7b596;--accent:#a8512b;--bg:#fff;--soft:#fff2e8;--text:#2b2440;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#19152a;--soft:#27213a;--text:#f8f1ec;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#19152a;--soft:#27213a;--text:#f8f1ec;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Jost,system-ui,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--bg);display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 5vw;border-bottom:3px solid var(--peach)}
+nav b{font-size:1.5rem;font-weight:800}nav a{color:inherit;text-decoration:none;margin-right:14px;font-size:.95rem}
+.hero{position:relative;min-height:80vh;display:flex;align-items:flex-end;padding:8vh 5vw;overflow:hidden;color:#fff;background:var(--ink)}
+.hero .bg,.hero video{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover}
+.bg{background:radial-gradient(circle at 80% 20%,#f7b596 0,transparent 40%),radial-gradient(circle at 60% 80%,#e08a5b 0,transparent 45%),repeating-linear-gradient(115deg,#2b2440 0 38px,#342b4d 38px 76px);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-6%,4%) scale(1.1)}}
+.hero video{display:none}
+.hero div.copy{position:relative;max-width:640px;text-shadow:0 2px 12px #0007}
+h1{font-size:clamp(2.6rem,8vw,5.5rem);line-height:1;margin:0 0 16px;font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 8px;line-height:1.15}
+.tape{height:34px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 12px) bottom/100% 45% repeat-x,var(--peach);animation:roll 4s linear infinite}
+@keyframes roll{to{background-position:120px 100%,0 0}}
+section{padding:64px 5vw;max-width:1100px;margin:auto}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:13px 22px;font:600 1rem inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+figure{margin:0}figure .pic{aspect-ratio:3/4;border-radius:6px;background-size:cover;background-position:center}
+label{display:block;font-weight:600;font-size:.92rem}label small{display:block;font-weight:400;opacity:.8}
+input,select,textarea{width:100%;margin-top:4px;padding:11px;border:1.5px solid var(--accent);border-radius:6px;background:var(--bg);color:var(--text);font:inherit}
+:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+.panel{background:var(--soft);padding:24px;border-radius:10px;margin-top:20px}
+img.preview{max-width:100%;max-height:260px;border-radius:6px;margin-top:10px;display:none}
+footer{background:var(--ink);color:#fff;padding:32px 5vw}
+[role=status]{font-weight:600;min-height:1.6em}
+h1,h2,nav b,footer b,figcaption{font-family:'Bodoni Moda',Georgia,serif;font-weight:700}
+nav{padding:16px 5vw;border-bottom-width:1px}nav b{font-size:1.9rem}nav a{margin:0 0 0 22px;font-weight:500}nav a:hover{color:var(--accent)}
+.hero{min-height:86vh;align-items:center}.hero p{font-size:1.2rem;max-width:30em}h1{font-weight:500;font-size:clamp(3rem,9vw,6.5rem)}
+section{padding:88px 5vw}section>p{max-width:40em;margin-bottom:28px}
+.btn{border-radius:40px;padding:14px 30px}.btn:hover{filter:brightness(1.08)}
+figure .pic{border-radius:160px 160px 8px 8px}figcaption{text-align:center;font-size:1.3rem;padding-top:10px}
+.panel{border-radius:4px;border-top:4px solid var(--accent);padding:32px}
+#fields label{padding-bottom:14px;border-bottom:1px solid var(--peach);display:flex;flex-direction:column}#fields input{margin-top:auto}
+footer{text-align:center;padding:56px 5vw}footer b{font-size:2rem}footer a{color:var(--peach)}
+@media(max-width:600px){nav{justify-content:center;gap:4px}nav a{margin:0 8px;font-size:.88rem}section{padding:56px 5vw}.panel{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s;overflow:hidden}.slide.on{opacity:1}
+.hero .slide>*{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover}.slide>div{background-size:cover;background-position:center;animation:drift 12s ease-in-out infinite alternate}
+.hero .slide video{display:block}.hero::after{content:"";position:absolute;inset:0;background:#1a142a66}.hero div.copy{z-index:1}
+.strip{overflow:hidden}.track{display:flex;width:max-content;animation:slideby 30s linear infinite}.track figure{width:250px;margin-right:18px}.track:hover{animation-play-state:paused}
+@keyframes slideby{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip{overflow-x:auto}}
+.about{display:grid;gap:36px;grid-template-columns:1fr 1.4fr;align-items:center}
+.about img,.mono{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 8px 8px}
+.mono{display:grid;place-items:center;background:linear-gradient(160deg,#f7b596,#2b2440);color:#fff;font:700 6rem 'Bodoni Moda',serif}
+.badge{display:inline-block;background:var(--peach);color:#2b2440;font-weight:600;padding:4px 14px;border-radius:40px}
+.card{background:var(--soft);padding:24px;border-radius:4px;border-top:4px solid var(--accent);margin:0}
+.card h3,.steps h3{margin:0 0 6px;font-family:'Bodoni Moda',Georgia,serif}.price{font-size:1.4rem;font-weight:600;margin:0}
+.steps span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:600;margin-bottom:10px}
+blockquote footer{background:none;padding:0;text-align:left;font:600 1rem Jost,sans-serif;color:var(--accent)}
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:40px;box-shadow:0 6px 20px #0004}
+.wa svg{width:22px;height:22px;fill:#fff}
+@media(max-width:700px){.about{grid-template-columns:1fr}.wa span{display:none}.wa{padding:14px}}
+#tOut{margin-top:20px}.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;padding:0;margin:16px 0}
+.prog li{border-top:6px solid var(--peach);padding-top:8px;opacity:.55;font-weight:600}.prog li.on{border-color:var(--ink);opacity:1}.prog li.now{color:var(--accent)}
+@media(max-width:600px){.prog{grid-template-columns:1fr 1fr}}
+nav{justify-content:space-between;gap:0;flex-wrap:nowrap}nav .logo{margin:0;color:inherit;text-decoration:none}
+.burger{width:46px;height:46px;border:0;background:var(--soft);border-radius:50%;cursor:pointer;display:grid;place-content:center;gap:5px}
+.burger i{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .2s,width .3s;margin-left:auto}
+.burger i:nth-child(2){width:15px}.burger:hover i{width:22px}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.scrim{position:fixed;inset:0;background:#120e1f99;z-index:20;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:21;background:#2b2440;color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) 8vw calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility .45s}
+.menu::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(#f7b596,#e08a5b)}
+.mhead{font:500 .85rem Jost,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#f7b596;margin:6px 0 24px;padding-right:60px}
+.menu ul{list-style:none;margin:0;padding:0;counter-reset:m}
+.menu li{counter-increment:m;border-bottom:1px solid #ffffff22;opacity:0;transform:translateX(24px);transition:opacity .4s,transform .4s}
+.menu li a{display:flex;align-items:baseline;gap:14px;padding:13px 0;color:#fff;text-decoration:none;font:500 clamp(1.5rem,5vw,1.9rem) 'Bodoni Moda',Georgia,serif}
+.menu li a::before{content:"0" counter(m);font:500 .8rem Jost,sans-serif;color:#f7b596}
+.menu li a:hover,.menu li a:focus-visible{color:#f7b596}
+.mcta{margin-top:auto;text-align:center;background:#f7b596;color:#2b2440;font-weight:600;text-decoration:none;padding:14px;border-radius:40px}
+body.menu-open{overflow:hidden}
+body.menu-open .scrim{opacity:1;visibility:visible}
+body.menu-open .menu{transform:none;visibility:visible}
+body.menu-open .menu li{opacity:1;transform:none}
+body.menu-open .menu li:nth-child(1){transition-delay:0.17s}
+body.menu-open .menu li:nth-child(2){transition-delay:0.22s}
+body.menu-open .menu li:nth-child(3){transition-delay:0.27s}
+body.menu-open .menu li:nth-child(4){transition-delay:0.32s}
+body.menu-open .menu li:nth-child(5){transition-delay:0.37s}
+body.menu-open .menu li:nth-child(6){transition-delay:0.42s}
+body.menu-open .menu li:nth-child(7){transition-delay:0.47s}
+body.menu-open .menu li:nth-child(8){transition-delay:0.52s}
+.burger{position:relative;z-index:22}
+body.menu-open .burger{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:5vw;background:#ffffff1f}body.menu-open .burger i{background:#fff}
+@media(prefers-reduced-motion:reduce){.menu,.scrim,.menu li,.burger i{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<nav><a class="logo" href="#top"><b>D’Chez</b></a>
+<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button></nav>
+<div class="scrim" id="scrim"></div>
+<aside class="menu" id="menu" aria-label="Main menu"><b class="mhead">Menu</b>
+<ul><li><a href="#designs">Designs</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#how">How it works</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#register">Register</a></li><li><a href="#measure">Measurements</a></li><li><a href="#track">Track order</a></li></ul>
+<a class="mcta" href="https://wa.me/2349042190556" target="_blank" rel="noopener">Chat on WhatsApp</a></aside>
+
+<header class="hero">
+{% for s in heroes %}{% if s.video %}<div class="slide"><video src="{{ s.video.url }}" autoplay muted loop playsinline></video></div>{% elif s.image %}<div class="slide"><div style="background-image:url('{{ s.image.url }}')"></div></div>{% endif %}
+{% empty %}<div class="bg"></div>{% endfor %}
+<div class="copy"><h1>Clothes cut to fit you.</h1><p>Bespoke tailoring for men and women. Send your measurements and the style you love, from wherever you are.</p><a class="btn" href="#measure">Start your order</a></div>
+</header>
+<div class="tape" aria-hidden="true"></div>
+
+<section id="designs"><h2>Latest designs</h2><p>Fresh from the D’Chez workroom.</p><div class="grid" id="gallery">
+{% for d in designs %}<figure><div class="pic" style="background-image:url('{{ d.image.url }}')"></div><figcaption>{{ d.name }}</figcaption></figure>
+{% empty %}<p>New designs are coming soon.</p>{% endfor %}</div></section>
+
+<section id="about"><div class="about">
+{% if about.photo %}<img src="{{ about.photo.url }}" alt="{{ about.owner_name|default:'The designer' }}">{% else %}<div class="mono" aria-hidden="true">D’</div>{% endif %}
+<div><h2>About D’Chez</h2>
+{% if about.years %}<p class="badge">{{ about.years }}+ years of experience</p>{% endif %}
+{% if about.story %}{{ about.story|linebreaks }}{% else %}<p>D’Chez makes clothes that fit the way they should. Every piece is cut from your own measurements, finished by hand and checked before it reaches you.</p>{% endif %}
+{% if about.owner_name %}<p><b>{{ about.owner_name }}</b>, founder</p>{% endif %}</div></div></section>
+
+<section id="services"><h2>Services and prices</h2><p>Final prices depend on fabric and design. We confirm yours before we start.</p>
+<div class="grid">{% for s in services %}<div class="card"><h3>{{ s.name }}</h3><p class="price">{{ s.price }}</p>{% if s.days %}<p>Ready in {{ s.days }}</p>{% endif %}{% if s.note %}<small>{{ s.note }}</small>{% endif %}</div>
+{% empty %}<p>Prices are being updated. Message us on WhatsApp for a quote.</p>{% endfor %}</div></section>
+
+<section id="how"><h2>How it works</h2><div class="grid steps">
+<div><span>1</span><h3>Register</h3><p>Your name and phone number.</p></div>
+<div><span>2</span><h3>Send measurements</h3><p>Follow our guide and add a photo of the style you want.</p></div>
+<div><span>3</span><h3>We confirm</h3><p>We agree the price, fabric and date on WhatsApp.</p></div>
+<div><span>4</span><h3>Collect or deliver</h3><p>Try it on, and we adjust if anything needs fixing.</p></div></div></section>
+
+<section id="reviews"><h2>What customers say</h2><div class="grid">
+{% for r in reviews %}<blockquote class="card"><p>“{{ r.text }}”</p><footer>{{ r.name }}</footer></blockquote>
+{% empty %}<p>Reviews will appear here soon.</p>{% endfor %}</div></section>
+
+<section id="register"><h2>Register</h2><p>Just your name and phone number.</p>
+<div class="panel grid">
+<label>Full name<input id="name" autocomplete="name"></label>
+<label>Phone / WhatsApp<input id="phone" type="tel" autocomplete="tel"></label>
+<div><button class="btn" id="reg">Register</button><p role="status" id="regMsg"></p></div>
+</div></section>
+
+<section id="measure"><h2>Take your measurements</h2>
+<p>Use a soft tape over light clothing. Stand straight, breathe normally, and keep the tape snug but not tight. It is easier with a friend helping.</p>
+<div class="panel">
+<div class="grid"><label>Cut for<select id="who"><option value="m">Men</option><option value="f">Women</option></select></label><label>Unit<select id="unit"><option>inches</option><option>cm</option></select></label></div>
+<div class="grid" id="fields" style="margin-top:20px"></div>
+<div class="grid" style="margin-top:20px">
+<label>Photo of the style you want<input type="file" id="style" accept="image/*"><img class="preview" id="preview" alt="Your chosen style"></label>
+<label>Notes<small>Fabric, colour, date needed</small><textarea id="notes" rows="4"></textarea></label>
+</div>
+<p><button class="btn" id="send">Send on WhatsApp</button></p><p role="status" id="sendMsg"></p>
+</div></section>
+
+{% csrf_token %}
+<section id="track"><h2>Track your order</h2><p>Enter the phone number you registered with and your order number.</p>
+<div class="panel grid"><label>Phone<input id="tPhone" type="tel"></label><label>Order number<input id="tNo" inputmode="numeric" placeholder="e.g. 12"></label>
+<div><button class="btn" id="tGo">Check status</button></div></div>
+<div id="tOut" role="status" aria-live="polite"></div></section>
+
+<footer><b>D’Chez</b><br>Tailoring for men and women.<br><a href="https://wa.me/2349042190556" target="_blank" rel="noopener">WhatsApp +234 904 219 0556</a></footer>
+
+<a class="wa" href="https://wa.me/2349042190556" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.4.600c-.1.100-.3.300-.1.600.2.300.8 1.200 1.700 2 1.100 1 2 1.300 2.300 1.400.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.1.200.1.700-.1 1.300z"/></svg><span>Chat with us</span></a>
+<script>
+const WHATSAPP='2349042190556';
+const $=id=>document.getElementById(id);
+async function post(url,data){
+ data.append('csrfmiddlewaretoken',document.querySelector('[name=csrfmiddlewaretoken]').value);
+ const r=await fetch(url,{method:'POST',body:data});const j=await r.json();
+ if(!r.ok)throw new Error(j.error);return j}
+function who(){const d=new FormData();d.append('name',$('name').value.trim());d.append('phone',$('phone').value.trim());return d}
+
+const M={
+m:[['Neck','Around the base of the neck, one finger under the tape.'],['Shoulder','Across the back, from one shoulder bone to the other.'],['Chest','Around the fullest part, under the arms.'],['Sleeve','Shoulder bone down to the wrist.'],['Waist','Around where you wear your trousers.'],['Hips','Around the fullest part of the seat.'],['Top length','From the base of the neck down to where the top should end.'],['Thigh','Around the fullest part of one thigh.'],['Trouser length','From the waist down the side to the ankle.']],
+f:[['Shoulder','Across the back, from one shoulder bone to the other.'],['Bust','Around the fullest part of the bust.'],['Under bust','Around the ribs, just below the bust.'],['Waist','Around the narrowest part.'],['Hips','Around the fullest part, feet together.'],['Shoulder to waist','From mid-shoulder, over the bust, to the waist.'],['Sleeve','Shoulder bone to where the sleeve should end.'],['Gown length','From mid-shoulder to where the gown should end.'],['Skirt or trouser length','From the waist to where it should end.']]};
+function fields(){$('fields').innerHTML=M[$('who').value].map(([n,h])=>`<label>${n}<small>${h}</small><input type="number" min="0" step="0.25" inputmode="decimal" data-n="${n}"></label>`).join('')}
+$('who').onchange=fields;fields();
+
+$('reg').onclick=async()=>{try{await post('/register/',who());$('regMsg').textContent='Registered. Now take your measurements below.'}catch(e){$('regMsg').textContent=e.message||'Could not register. Try again.'}};
+
+$('style').onchange=e=>{const f=e.target.files[0];if(!f)return;$('preview').src=URL.createObjectURL(f);$('preview').style.display='block'};
+
+$('send').onclick=async()=>{
+ const u=$('unit').value,m={};
+ document.querySelectorAll('#fields input').forEach(i=>{if(i.value)m[i.dataset.n]=i.value});
+ const d=who();d.append('cut',$('who').value);d.append('unit',u);d.append('measurements',JSON.stringify(m));d.append('notes',$('notes').value);
+ if($('style').files[0])d.append('style',$('style').files[0]);
+ $('send').disabled=true;$('sendMsg').textContent='Sending…';
+ try{const r=await post('/order/',d);
+  const text=[`D’Chez order #${r.id}`,`Name: ${d.get('name')}`,`Phone: ${d.get('phone')}`,...Object.entries(m).map(([k,v])=>`${k}: ${v} ${u}`),`Notes: ${$('notes').value||'none'}`,r.style?`Style photo: ${r.style}`:''].join('\n');
+  location.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  $('sendMsg').textContent='Order #'+r.id+' saved. Keep this number to track it. Press send in WhatsApp.';$('tNo').value=r.id;$('tPhone').value=d.get('phone')}
+ catch(e){$('sendMsg').textContent=e.message||'Could not send. Try again.'}
+ $('send').disabled=false};
+
+const slides=[...document.querySelectorAll('.slide')];let at=0;
+if(slides.length){slides[0].classList.add('on');
+ if(slides.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{slides[at].classList.remove('on');at=(at+1)%slides.length;slides[at].classList.add('on')},6000)}
+function marquee(){const g=document.getElementById('gallery'),items=[...g.querySelectorAll('figure')];if(!items.length)return;
+ const t=document.createElement('div');t.className='track';const set=[];while(set.length<8)set.push(...items);
+ [...set,...set].forEach(f=>t.append(f.cloneNode(true)));g.className='strip';g.textContent='';g.append(t)}
+marquee();
+
+$('tGo').onclick=async()=>{const d=new FormData();d.append('phone',$('tPhone').value||$('phone').value);d.append('order',$('tNo').value);
+ try{const r=await post('/track/',d);
+  $('tOut').innerHTML='<h3>Order #'+r.id+'</h3><ol class="prog">'+r.steps.map((s,i)=>'<li class="'+(i<=r.step?'on':'')+(i===r.step?' now':'')+'">'+s+'</li>').join('')+'</ol><p>Last updated '+r.updated+'</p>'}
+ catch(e){$('tOut').textContent=e.message||'Could not check. Try again.'}};
+
+(function(){const b=$('burger'),menu=$('menu');
+ function set(open){document.body.classList.toggle('menu-open',open);b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Close menu':'Open menu');
+  if(open)setTimeout(()=>menu.querySelector('a').focus(),50);else b.focus()}
+ b.onclick=()=>set(!document.body.classList.contains('menu-open'));
+ $('scrim').onclick=()=>set(false);
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');b.setAttribute('aria-expanded',false);b.setAttribute('aria-label','Open menu')}));
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))set(false)})})();
+</script>
+</body>
+</html>
